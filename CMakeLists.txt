@@ -35,18 +35,17 @@ target_link_libraries(app
 
 enable_testing()
 
-add_executable(hello_test)
-target_compile_features(hello_test PRIVATE cxx_std_20)
-target_sources(hello_test
+add_executable(mathutils_test)
+target_compile_features(mathutils_test PRIVATE cxx_std_20)
+target_sources(mathutils_test
     PRIVATE
-        tests/hello_test.cpp
+        tests/mathutils_test.cpp
 )
-
-target_link_libraries(
-  hello_test
-  PRIVATE
-    GTest::gtest_main
+target_link_libraries(mathutils_test
+    PRIVATE
+        mathutils
+        GTest::gtest_main
 )
 
 include(GoogleTest)
-gtest_discover_tests(hello_test)
+gtest_discover_tests(mathutils_test)
