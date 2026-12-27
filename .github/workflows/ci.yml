@@ -13,8 +13,9 @@ jobs:
       fail-fast: false
       matrix:
         cxx: [g++, clang++]
+        preset: [debug, release]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Show tool versions
         run: |
@@ -24,10 +25,10 @@ jobs:
       - name: Configure CMake
         env:
           CXX: ${{ matrix.cxx }}
-        run: cmake --preset debug
+        run: cmake --preset ${{preset}}
 
       - name: Build
-        run: cmake --build --preset debug
+        run: cmake --build --preset ${{preset}}
 
       - name: Test
-        run: ctest --preset debug
+        run: ctest --preset ${{preset}}
