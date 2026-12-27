@@ -25,10 +25,10 @@ jobs:
       - name: Configure CMake
         env:
           CXX: ${{ matrix.cxx }}
-        run: cmake --preset ${{preset}}
+        run: cmake --preset ${{ matrix.preset}}
 
       - name: Build
-        run: cmake --build --preset ${{preset}}
+        run: cmake --build --preset ${{ matrix.preset}}
 
       - name: Test
-        run: ctest --preset ${{preset}}
+        run: ctest --preset ${{ matrix.preset }}
