@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.23...4.2)
+cmake_minimum_required(VERSION 3.25...4.2)
 
 project(cpp_template VERSION 0.1.0
                      LANGUAGES CXX)
@@ -7,12 +7,14 @@ include(FetchContent)
 FetchContent_Declare(
   googletest
   URL https://github.com/google/googletest/archive/refs/tags/v1.17.0.zip
+  SYSTEM
 )
 FetchContent_MakeAvailable(googletest)
 
 FetchContent_Declare(
   googlebenchmark
   URL https://github.com/google/benchmark/archive/refs/tags/v1.10.0.zip
+  SYSTEM
 )
 set(BENCHMARK_ENABLE_TESTING OFF)
 FetchContent_MakeAvailable(googlebenchmark)

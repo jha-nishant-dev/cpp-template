@@ -61,7 +61,6 @@
             "name": "relwithdebinfo",
             "configurePreset": "relwithdebinfo"
         }
-        
     ],
     "testPresets": [
         {

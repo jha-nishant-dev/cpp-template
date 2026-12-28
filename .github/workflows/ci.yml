@@ -25,10 +25,32 @@ jobs:
       - name: Configure CMake
         env:
           CXX: ${{ matrix.cxx }}
-        run: cmake --preset ${{ matrix.preset}}
+        run: cmake --preset ${{ matrix.preset }}
 
       - name: Build
-        run: cmake --build --preset ${{ matrix.preset}}
+        run: cmake --build --preset ${{ matrix.preset }}
 
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
+
+  clang-tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install clang-tidy if missing
+        run: |
+          command -v run-clang-tidy || (sudo apt-get update && sudo apt-get install -y clang-tidy)
+
+      - name: Show tool versions
+        run: |
+          clang-tidy --version
+          cmake --version
+
+      - name: Configure CMake
+        env:
+          CXX: clang++
+        run: cmake --preset debug
+
+      - name: Run clang-tidy
+        run: run-clang-tidy -p build/debug -quiet -warnings-as-errors='*' '^(?!.*_deps).*/(src|tests|bench)/'
