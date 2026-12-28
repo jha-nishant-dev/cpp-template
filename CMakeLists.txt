@@ -19,6 +19,26 @@ FetchContent_Declare(
 set(BENCHMARK_ENABLE_TESTING OFF)
 FetchContent_MakeAvailable(googlebenchmark)
 
+add_library(project_warnings INTERFACE)
+target_compile_options(project_warnings
+    INTERFACE
+        -Wall
+        -Wextra
+        -Wpedantic
+        -Wshadow
+        -Wconversion
+        -Wsign-conversion
+        -Wnon-virtual-dtor
+        -Wold-style-cast
+        -Woverloaded-virtual
+        -Wnull-dereference
+)
+
+option(WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
+if(WARNINGS_AS_ERRORS)
+    target_compile_options(project_warnings INTERFACE -Werror)
+endif()
+
 
 add_library(mathutils STATIC)
 target_compile_features(mathutils PUBLIC cxx_std_20) 
@@ -37,9 +57,15 @@ target_sources(app
     PRIVATE 
         src/main.cpp
 )
+target_link_libraries(mathutils
+    PRIVATE
+        project_warnings
+)
+
 target_link_libraries(app 
     PRIVATE
         mathutils
+        project_warnings
 )
 
 enable_testing()
@@ -54,6 +80,7 @@ target_link_libraries(mathutils_test
     PRIVATE
         mathutils
         GTest::gtest_main
+        project_warnings
 )
 
 include(GoogleTest)
@@ -69,4 +96,5 @@ target_link_libraries(mathutils_bench
     PRIVATE
         mathutils
         benchmark::benchmark_main   
+        project_warnings
 )
