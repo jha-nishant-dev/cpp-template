@@ -1,6 +1,7 @@
-#include "mathutils.h"
 #include <ios>
 #include <iostream>
+
+#include "mathutils.h"
 
 int main() {
   std::cout << MathUtils::gcd(14, 28) << "\n";
