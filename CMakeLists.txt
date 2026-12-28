@@ -10,6 +10,13 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(googletest)
 
+FetchContent_Declare(
+  googlebenchmark
+  URL https://github.com/google/benchmark/archive/refs/tags/v1.10.0.zip
+)
+set(BENCHMARK_ENABLE_TESTING OFF)
+FetchContent_MakeAvailable(googlebenchmark)
+
 
 add_library(mathutils STATIC)
 target_compile_features(mathutils PUBLIC cxx_std_20) 
@@ -49,3 +56,15 @@ target_link_libraries(mathutils_test
 
 include(GoogleTest)
 gtest_discover_tests(mathutils_test)
+
+add_executable(mathutils_bench)
+target_compile_features(mathutils_bench PRIVATE cxx_std_20)
+target_sources(mathutils_bench
+    PRIVATE
+        bench/mathutils_bench.cpp
+)
+target_link_libraries(mathutils_bench
+    PRIVATE
+        mathutils
+        benchmark::benchmark_main   
+)
