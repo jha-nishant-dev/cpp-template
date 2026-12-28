@@ -53,4 +53,4 @@ jobs:
         run: cmake --preset debug
 
       - name: Run clang-tidy
-        run: run-clang-tidy -p build/debug -quiet -warnings-as-errors='*' 'src/|tests/|bench/'
+        run: run-clang-tidy -p build/debug -quiet -warnings-as-errors='*' '^(?!.*_deps).*/(src|tests|bench)/'
