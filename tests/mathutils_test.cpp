@@ -1,9 +1,8 @@
 #include "mathutils.h"
+
 #include <gtest/gtest.h>
 
-TEST(GcdTest, ReturnsZeroWhenBothInputsAreZero) {
-  EXPECT_EQ(MathUtils::gcd(0, 0), 0);
-}
+TEST(GcdTest, ReturnsZeroWhenBothInputsAreZero) { EXPECT_EQ(MathUtils::gcd(0, 0), 0); }
 
 TEST(GcdTest, ReturnsOtherInputWhenOneIsZero) {
   EXPECT_EQ(MathUtils::gcd(0, 10), 10);

@@ -54,3 +54,17 @@ jobs:
 
       - name: Run clang-tidy
         run: run-clang-tidy -p build/debug -quiet -warnings-as-errors='*' '^(?!.*_deps).*/(src|tests|bench)/'
+
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install clang-format
+        run: pip install 'clang-format==21.*'
+
+      - name: Show version
+        run: clang-format --version
+
+      - name: Check formatting
+        run: git ls-files '*.cpp' '*.h' | xargs clang-format --dry-run --Werror

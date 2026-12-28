@@ -1,10 +1,10 @@
 #include "mathutils.h"
+
 #include <cstdlib>
 #include <utility>
 
 namespace MathUtils {
 int gcd(int a, int b) {
-
   a = std::abs(a);
   b = std::abs(b);
 
@@ -28,4 +28,4 @@ bool isPrime(int n) {
   return true;
 }
 
-} // namespace MathUtils
+}  // namespace MathUtils
